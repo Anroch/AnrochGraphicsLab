@@ -12,7 +12,7 @@ int main()
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    GLFWwindow *window = glfwCreateWindow(800, 600, "Making a Window", NULL, NULL);
+    GLFWwindow *window = glfwCreateWindow(1920, 1080, "Making a Window", NULL, NULL);
     if (window == NULL)
     {
         std::cout << "Failed to create window" << std::endl;
@@ -29,10 +29,28 @@ int main()
 
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
+    float red = 0.1;
+    float green = 0.1;
+    float blue = 0.1;
+
     while (!glfwWindowShouldClose(window))
     {
-        glfwSwapBuffers(window);
         glfwPollEvents();
+        // glfwWaitEvents();
+
+        // if (red >= 1.0 || green >= 1.0 || blue >= 1.0)
+        // {
+        //     red = 0.1f;
+        //     green = 0.1f;
+        //     blue = 0.1f;
+        // }
+        // red += 0.1f;
+        // green += 0.2f;
+        // blue += 0.1f;
+        // glClearColor(red, green, blue, 1.0f);
+        // glClear(GL_COLOR_BUFFER_BIT);
+
+        glfwSwapBuffers(window);
     }
 
     glfwTerminate();
