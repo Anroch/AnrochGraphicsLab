@@ -4,7 +4,7 @@
         {
             "name": "mingw",
             "displayName": "MinGW UCRT64",
-            "generator": "MinGW Makefiles",
+            "generator": "Ninja",
             "binaryDir": "${sourceDir}/build"
         }
     ]
