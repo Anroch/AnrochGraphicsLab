@@ -3,6 +3,7 @@
 #include <GLFW/glfw3.h>
 
 void framebuffer_size_callback(GLFWwindow *window, int width, int height);
+void processInput(GLFWwindow *window, float &red, float &green, float &blue);
 
 int main()
 {
@@ -35,21 +36,14 @@ int main()
 
     while (!glfwWindowShouldClose(window))
     {
-        glfwPollEvents();
+
+        processInput(window, red, green, blue);
         // glfwWaitEvents();
 
-        // if (red >= 1.0 || green >= 1.0 || blue >= 1.0)
-        // {
-        //     red = 0.1f;
-        //     green = 0.1f;
-        //     blue = 0.1f;
-        // }
-        // red += 0.1f;
-        // green += 0.2f;
-        // blue += 0.1f;
-        // glClearColor(red, green, blue, 1.0f);
-        // glClear(GL_COLOR_BUFFER_BIT);
+        glClearColor(red, green, blue, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
 
+        glfwPollEvents();
         glfwSwapBuffers(window);
     }
 
@@ -60,4 +54,31 @@ int main()
 void framebuffer_size_callback(GLFWwindow *, int width, int height)
 {
     glViewport(0, 0, width, height);
+}
+
+void processInput(GLFWwindow *window, float &red, float &green, float &blue)
+{
+    if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
+        glfwSetWindowShouldClose(window, true);
+
+    if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
+    {
+        if (red >= 1.0)
+            red = 0.1f;
+        red += 0.1f;
+    }
+
+    if (glfwGetKey(window, GLFW_KEY_G) == GLFW_PRESS)
+    {
+        if (green >= 1.0)
+            green = 0.1f;
+        green += 0.1f;
+    }
+
+    if (glfwGetKey(window, GLFW_KEY_B) == GLFW_PRESS)
+    {
+        if (blue >= 1.0)
+            blue = 0.1f;
+        blue += 0.1f;
+    }
 }
