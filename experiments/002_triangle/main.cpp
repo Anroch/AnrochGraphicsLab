@@ -40,9 +40,16 @@ int main()
 
     // define coordinates
     float vertices[] = {
-        -0.5f, -0.5f, 0.0f,
-        0.5f, -0.5f, 0.0f,
-        0.0f, 0.5f, 0.0};
+        0.5f, 0.5f, 0.0f,   // top right
+        0.5f, -0.5f, 0.0f,  // bottom right
+        -0.5f, -0.5f, 0.0f, // bottom left
+        -0.5f, 0.5f, 0.0f   // top left
+    };
+
+    unsigned int indices[] = {
+        0, 1, 3, // first triangle
+        1, 2, 3  // second triangle
+    };
 
     // shader source code
     const char *vertexShaderSource = "#version 460 core\n"
@@ -123,12 +130,21 @@ int main()
     // VAO
     unsigned int VAO;
     glGenVertexArrays(1, &VAO);
+    // EBO
+    unsigned int EBO;
+    glGenBuffers(1, &EBO);
+
+    // polygon mode gl_line/gl_fill
+    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
     // bind vertex array
     glBindVertexArray(VAO);
     // copy vertex data into buffer memory
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+    // EBO copy data
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
 
     // tell opengl how to intepret the vertex data
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void *)0);
@@ -144,8 +160,13 @@ int main()
 
         // drawing code
         glUseProgram(shaderProgram);
+
         glBindVertexArray(VAO);
-        glDrawArrays(GL_TRIANGLES, 0, 3);
+        // for rectangle
+        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+
+        // for triangle
+        //  glDrawArrays(GL_TRIANGLES, 0, 3);
 
         // events
         glfwPollEvents();
