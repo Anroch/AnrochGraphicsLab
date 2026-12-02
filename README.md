@@ -1,2 +1,3 @@
 # AnrochGraphicsLab
-My very own lab to experiment and learn computer graphics in C++ 
+The lab I use to follow LearnOpenGL guides and to experiment with OpenGL 
+
