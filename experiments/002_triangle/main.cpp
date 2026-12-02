@@ -40,15 +40,19 @@ int main()
 
     // define coordinates
     float vertices[] = {
-        0.5f, 0.5f, 0.0f,   // top right
-        0.5f, -0.5f, 0.0f,  // bottom right
-        -0.5f, -0.5f, 0.0f, // bottom left
-        -0.5f, 0.5f, 0.0f   // top left
+        0.5f, 0.5f, 0.0f,   // top right rect
+        0.5f, -0.5f, 0.0f,  // bottom right rect
+        -0.5f, -0.5f, 0.0f, // bottom left rect
+        -0.5f, 0.5f, 0.0f,  // top left rect
+        -0.8f, -0.5f, 0.0f, // trapeze bottom left
+        0.8f, -0.5f, 0.0f   // trapeze bottom right
     };
 
     unsigned int indices[] = {
         0, 1, 3, // first triangle
-        1, 2, 3  // second triangle
+        1, 2, 3, // second triangle
+        2, 3, 4, // third triangle
+        0, 1, 5  // fourth triangle
     };
 
     // shader source code
@@ -163,7 +167,7 @@ int main()
 
         glBindVertexArray(VAO);
         // for rectangle
-        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+        glDrawElements(GL_TRIANGLES, 12, GL_UNSIGNED_INT, 0);
 
         // for triangle
         //  glDrawArrays(GL_TRIANGLES, 0, 3);
