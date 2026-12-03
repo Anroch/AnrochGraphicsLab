@@ -22,3 +22,4 @@ FetchContent_Declare(
 
     add_subdirectory(experiments/001_window)
     add_subdirectory(experiments/002_triangle)
+    add_subdirectory(experiments/003_shaders)
