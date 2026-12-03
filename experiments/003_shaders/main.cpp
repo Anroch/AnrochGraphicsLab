@@ -160,6 +160,7 @@ int main()
         // inputs
         processInput(window);
 
+        glClearColor(0.01f, 0.01f, 0.15f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
         // drawing code
