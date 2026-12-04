@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cmath>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
@@ -86,9 +87,10 @@ int main()
     // FRAGMENT SHADER
     const char *fragmentShaderSource = "#version 460 core\n"
                                        "out vec4 FragColor;\n"
+                                       "uniform vec4 ourColor;\n"
                                        "void main()\n"
                                        "{\n"
-                                       "    FragColor = vec4(0.1f, 0.5f, 0.2f, 1.0f);\n"
+                                       "    FragColor = ourColor;\n"
                                        "}\0";
 
     // create fragment shader
@@ -154,6 +156,8 @@ int main()
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void *)0);
     glEnableVertexAttribArray(0);
 
+    // get uniform ourColor location
+
     // main cycle
     while (!glfwWindowShouldClose(window))
     {
@@ -163,9 +167,16 @@ int main()
         glClearColor(0.01f, 0.01f, 0.15f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
-        // drawing code
+        // activate the shader
         glUseProgram(shaderProgram);
 
+        // update uniform color
+        float timeValue = glfwGetTime();
+        float greenValue = (sin(timeValue) / 2.0) + 0.5f;
+        int vertexColorLocation = glGetUniformLocation(shaderProgram, "ourColor");
+        glUniform4f(vertexColorLocation, 0.0f, greenValue, 0.0f, 1.0f);
+
+        // drawing code
         glBindVertexArray(VAO);
         // for rectangle
         glDrawElements(GL_TRIANGLES, 12, GL_UNSIGNED_INT, 0);
